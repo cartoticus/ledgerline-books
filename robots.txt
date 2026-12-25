@@ -4,4 +4,4 @@ Disallow: /ops/
 Disallow: /tools/
 Disallow: /portal.html
 
-Sitemap: https://USERNAME.github.io/ledgerline-books/sitemap.xml
+Sitemap: https://cartoticus.github.io/ledgerline-books/sitemap.xml

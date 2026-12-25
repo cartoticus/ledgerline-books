@@ -8,7 +8,7 @@
 #   A     @   185.199.109.153
 #   A     @   185.199.110.153
 #   A     @   185.199.111.153
-#   CNAME www USERNAME.github.io
+#   CNAME www cartoticus.github.io
 #
 # GitHub issues the certificate automatically once DNS resolves. Tick
 # "Enforce HTTPS" in Settings -> Pages afterwards — the back office needs

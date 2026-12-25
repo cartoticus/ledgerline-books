@@ -10,18 +10,17 @@ browser and deploys straight to GitHub Pages.
 
 ---
 
-## Do these five things first
+## Do these three things first
 
 ```
-1. Change the vault passphrase        (see "The back office" below)
-2. Edit assets/js/config.js           (name, email, prices — one file)
-3. Push to GitHub, turn on Pages
-4. Delete CNAME.example or set up your domain
-5. Replace USERNAME in robots.txt and sitemap.xml
+1. Edit assets/js/config.js           (name, email, prices — one file)
+2. Change the vault passphrase        (see "The back office" below)
+3. Delete CNAME.example or set up your domain
 ```
 
-The shipped vault passphrase is **`change-this-ledgerline-passphrase`**. It is
-a placeholder. Change it before the repository is public.
+The vault passphrase set at launch is a four-word phrase handed over privately.
+Change it to something of your own with one command — see "Changing the
+passphrase" below — and do it before you hand the repository to anyone.
 
 ---
 
@@ -33,7 +32,7 @@ git init
 git add .
 git commit -m "Ledgerline site and back office"
 git branch -M main
-git remote add origin https://github.com/USERNAME/ledgerline-books.git
+git remote add origin https://github.com/cartoticus/ledgerline-books.git
 git push -u origin main
 ```
 
@@ -44,7 +43,7 @@ Then: **Settings → Pages → Source: GitHub Actions**. The included workflow
 If you'd rather not use Actions, choose **Deploy from a branch → main → / (root)**
 instead. Both work. The `.nojekyll` file stops Jekyll from mangling anything.
 
-Your site lands at `https://USERNAME.github.io/ledgerline-books/`.
+Your site lands at `https://cartoticus.github.io/ledgerline-books/`.
 
 ### Private repository, public site
 
