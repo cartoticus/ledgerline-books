@@ -1,0 +1,14 @@
+# The unencrypted back office. Never commit this.
+private-src/
+
+# Local junk
+.DS_Store
+Thumbs.db
+node_modules/
+*.log
+.vscode/
+.idea/
+
+# Anything a client sent you — it does not belong in a public repo
+*.ledgerpack.json
+client-files/

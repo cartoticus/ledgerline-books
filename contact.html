@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get a quote — Ledgerline Bookkeeping</title>
+<meta name="description" content="Answer eight discovery questions and get a real bookkeeping quote, usually within one business day.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<meta property="og:title" content="Get a quote — Ledgerline Bookkeeping">
+<meta property="og:description" content="Answer eight discovery questions and get a real bookkeeping quote, usually within one business day.">
+<meta property="og:type" content="website">
+</head>
+<body>
+<div class="band"></div>
+<header class="site">
+  <div class="inner">
+    <a class="logo" href="index.html">
+      <img class="mark" src="assets/img/logo.svg" alt="">
+      <b>Ledger<span>line</span></b>
+    </a>
+    <button class="navtoggle" aria-expanded="false" aria-label="Menu">Menu</button>
+    <nav class="main">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="process.html">How it works</a>
+      <a href="about.html">About</a>
+      <a href="faq.html">FAQ</a>
+      <a href="portal.html">Client portal</a>
+      <a class="btn sm" href="contact.html" style="color:#fff">Get a quote</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="kicker">Get a quote</div>
+    <h1>Eight questions, then a real number.</h1>
+    <p class="lead" style="max-width:60ch">This is the same discovery I'd run on a call &mdash; answering it here just means the call is shorter and the quote is better. Nothing here commits you to anything.</p>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="grid g2" style="align-items:start;gap:36px;grid-template-columns:1.35fr .8fr">
+      <form id="intake" novalidate>
+        <fieldset>
+          <legend>You</legend>
+          <div class="grid g2" style="gap:0 18px">
+            <label class="f"><span>Your name <em>*</em></span><input type="text" name="name" required></label>
+            <label class="f"><span>Business name <em>*</em></span><input type="text" name="business" required></label>
+            <label class="f"><span>Email <em>*</em></span><input type="email" name="email" required></label>
+            <label class="f"><span>Phone</span><input type="tel" name="phone"></label>
+          </div>
+          <label class="f"><span>What does the business do?  <em>*</em></span>
+            <input type="text" name="industry" placeholder="Landscaping, dental practice, online retail..." required></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>The books</legend>
+          <div class="grid g2" style="gap:0 18px">
+            <label class="f"><span>Entity type</span>
+              <select name="entity"><option>Not sure</option><option>Sole proprietor</option><option>LLC</option><option>Partnership</option><option>S-Corp</option><option>C-Corp</option><option>Nonprofit</option></select></label>
+            <label class="f"><span>Accounting software</span>
+              <select name="software"><option>None / spreadsheets</option><option>QuickBooks Online</option><option>QuickBooks Desktop</option><option>Xero</option><option>Wave</option><option>Sage</option><option>Other</option></select></label>
+            <label class="f"><span>Transactions a month (estimate)</span><input type="number" name="txn" min="0" step="10" placeholder="180"></label>
+            <label class="f"><span>Bank, card, and loan accounts</span><input type="number" name="accts" min="1" step="1" placeholder="3"></label>
+            <label class="f"><span>How far behind are you?</span>
+              <select name="behind"><option>Current</option><option>1&ndash;2 months</option><option>3&ndash;6 months</option><option>7&ndash;12 months</option><option>More than a year</option><option>Never been done</option></select></label>
+            <label class="f"><span>Do you run payroll?</span>
+              <select name="payroll"><option>No</option><option>Yes, through a provider</option><option>Yes, by hand</option><option>Contractors only</option></select></label>
+          </div>
+          <label class="f"><span>Do you collect sales tax?</span>
+            <select name="salestax"><option>No</option><option>Yes, one state</option><option>Yes, multiple states</option><option>Not sure, and that worries me</option></select></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>What you actually need</legend>
+          <div style="margin-bottom:14px">
+            <label class="choice"><input type="checkbox" name="need" value="Monthly bookkeeping"> Monthly bookkeeping</label>
+            <label class="choice"><input type="checkbox" name="need" value="Catch-up / cleanup"> Catch-up or cleanup</label>
+            <label class="choice"><input type="checkbox" name="need" value="1099 prep"> 1099 prep</label>
+            <label class="choice"><input type="checkbox" name="need" value="Sales tax"> Sales tax</label>
+            <label class="choice"><input type="checkbox" name="need" value="Payroll liaison"> Payroll liaison</label>
+            <label class="choice"><input type="checkbox" name="need" value="Reporting / budget"> Reporting or budget</label>
+          </div>
+          <label class="f"><span>What made you start looking right now? <em>*</em></span>
+            <textarea name="why" placeholder="The accountant asked for something I don't have. I don't know if I'm making money on jobs. I'm spending my Sundays on this." required></textarea>
+            <div class="hint">This is the question whose answer actually shapes the quote.</div>
+          </label>
+          <label class="f"><span>Anything I should know up front?</span>
+            <textarea name="notes" placeholder="An old account nobody reconciled, a partner buyout, a state we just started selling into..."></textarea></label>
+        </fieldset>
+
+        <div class="row">
+          <button class="btn" type="submit" id="sendBtn">Send this</button>
+          <button class="btn ghost" type="button" id="emailBtn">Open it in my email instead</button>
+        </div>
+        <p class="hint" id="formNote" style="margin-top:12px"></p>
+      </form>
+
+      <aside>
+        <div class="card">
+          <h3 style="margin-top:0">What happens next</h3>
+          <ol class="steps" style="gap:14px">
+            <li><h4 style="font-size:15px">I read it properly</h4><p class="small muted">Within one business day, with a real reply, not an autoresponder.</p></li>
+            <li><h4 style="font-size:15px">A short call if it looks like a fit</h4><p class="small muted">Twenty minutes. If it isn't a fit I'll tell you on that call and point you somewhere better.</p></li>
+            <li><h4 style="font-size:15px">A written proposal</h4><p class="small muted">Flat monthly number, catch-up figure, and the scope spelled out. Good for thirty days.</p></li>
+          </ol>
+          <hr class="hr">
+          <p class="small muted">Prefer to just email? <a data-cfg="email"></a></p>
+          <p class="small muted" data-cfg="phone" data-hide-if-empty></p>
+          <p class="small faint" style="margin-bottom:0">Don't send account numbers, logins, or anything sensitive in this form. We'll set up access properly once you're a client.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="logo" href="index.html" style="margin-bottom:10px">
+          <img class="mark" src="assets/img/logo.svg" alt=""><b>Ledger<span>line</span></b>
+        </a>
+        <p class="small muted" style="max-width:34ch" data-cfg="tagline"></p>
+        <p class="small muted"><span data-cfg="serves"></span>.<br>Based in <span data-cfg="region"></span>.</p>
+      </div>
+      <div>
+        <h5>Services</h5>
+        <ul>
+          <li><a href="services.html">What's included</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="pricing.html#estimator">Price estimator</a></li>
+          <li><a href="process.html">How it works</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Clients</h5>
+        <ul>
+          <li><a href="portal.html">Send documents</a></li>
+          <li><a href="process.html#monthly">Monthly rhythm</a></li>
+          <li><a href="faq.html">Questions</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <ul>
+          <li><a data-cfg="email"></a></li>
+          <li><a data-cfg="phone" data-hide-if-empty></a></li>
+          <li><a href="contact.html">Request a quote</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>&copy; <span data-year></span> <span data-cfg="entity"></span></span>
+      <span class="sp"></span>
+      <a href="ops/" rel="nofollow">Staff</a>
+    </div>
+    <p class="small faint" style="margin-top:14px;max-width:80ch" data-cfg="disclaimer"></p>
+  </div>
+</footer>
+<div id="toast"></div>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/contact.js"></script>
+</body>
+</html>

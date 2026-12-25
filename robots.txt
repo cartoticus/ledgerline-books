@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /ops/
+Disallow: /tools/
+Disallow: /portal.html
+
+Sitemap: https://USERNAME.github.io/ledgerline-books/sitemap.xml

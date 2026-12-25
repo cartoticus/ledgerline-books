@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Back office — Ledgerline</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/ops.css">
+</head>
+<body>
+
+<!-- ------------------------------------------------------------------ -->
+<div class="lockwrap" id="lockwrap">
+  <div class="lock">
+    <div class="top">
+      <h1>Ledger<span>line</span> back office</h1>
+      <div class="sub">Encrypted &middot; staff only</div>
+    </div>
+    <form class="body" id="lockForm">
+      <label for="pass">Passphrase</label>
+      <input type="password" id="pass" autocomplete="current-password" autofocus
+             placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;">
+      <button class="btn pri" type="submit" id="unlockBtn">Unlock</button>
+      <div class="msg" id="msg"></div>
+    </form>
+    <div class="foot">
+      These pages are stored encrypted, not merely hidden. A wrong passphrase doesn't
+      fail a check &mdash; it fails to decrypt anything at all.
+      <a href="../index.html">&larr; Back to the public site</a>
+    </div>
+  </div>
+</div>
+
+<!-- ------------------------------------------------------------------ -->
+<div id="shell">
+  <nav id="side">
+    <div class="brand">
+      <b>Ledger<span>line</span></b>
+      <div class="sub">Back office</div>
+    </div>
+    <div id="nav"></div>
+    <div class="foot">
+      <button class="btn sm" id="lockBtn" style="width:100%">Lock the vault</button>
+      <div style="font-family:var(--mono);font-size:10px;color:var(--faint);margin-top:9px">
+        Unlocked in this tab only.<br>Closing it re-locks everything.
+      </div>
+    </div>
+  </nav>
+
+  <div id="stage">
+    <div id="bar">
+      <div>
+        <div class="crumb" id="crumb">Back office</div>
+        <div class="t" id="title">Choose a document</div>
+      </div>
+      <div class="sp"></div>
+      <a class="btn sm" href="../index.html">Public site</a>
+    </div>
+    <iframe id="frame" title="Back office document" sandbox="allow-scripts allow-downloads allow-modals allow-popups allow-forms allow-same-origin"></iframe>
+  </div>
+</div>
+
+<script src="../assets/js/vault.js"></script>
+<script>
+(function(){
+  var MANIFEST = null, CURRENT = null;
+
+  var lockwrap = document.getElementById('lockwrap');
+  var shell    = document.getElementById('shell');
+  var msg      = document.getElementById('msg');
+  var frame    = document.getElementById('frame');
+
+  function say(text, err){
+    msg.textContent = text || '';
+    msg.className = 'msg' + (err ? ' err' : '');
+  }
+
+  if(!Vault.supported()){
+    say('This browser cannot decrypt here. Open the site over https, or serve the folder locally with "python3 -m http.server" rather than opening the file directly.', true);
+    document.getElementById('unlockBtn').disabled = true;
+  }
+
+  document.getElementById('lockForm').addEventListener('submit', async function(e){
+    e.preventDefault();
+    var btn = document.getElementById('unlockBtn');
+    var pass = document.getElementById('pass').value;
+    if(!pass){ say('Enter the passphrase.', true); return; }
+    btn.disabled = true; btn.textContent = 'Deriving key\u2026';
+    say('This takes a second on purpose \u2014 the key derivation is deliberately slow.');
+    try{
+      MANIFEST = await Vault.unlock(pass, 'vault/');
+      document.getElementById('pass').value = '';
+      lockwrap.style.display = 'none';
+      shell.classList.add('on');
+      drawNav();
+      var first = MANIFEST.items[0];
+      if(first) openDoc(first.id);
+    }catch(err){
+      btn.disabled = false; btn.textContent = 'Unlock';
+      if(err.message === 'insecure-context') say('Needs a secure context. Use https, or serve the folder locally.', true);
+      else if(err.message === 'bad-passcode') say('That passphrase does not decrypt this vault.', true);
+      else say(err.message || 'Could not open the vault.', true);
+    }
+  });
+
+  function drawNav(){
+    var groups = {};
+    MANIFEST.items.forEach(function(it){
+      (groups[it.group || 'Documents'] = groups[it.group || 'Documents'] || []).push(it);
+    });
+    var html = '';
+    Object.keys(groups).forEach(function(g){
+      html += '<div class="group">' + g + '</div>';
+      groups[g].forEach(function(it){
+        html += '<button class="item" type="button" data-id="' + it.id + '">' + it.title +
+                (it.note ? '<span class="d">' + it.note + '</span>' : '') + '</button>';
+      });
+    });
+    document.getElementById('nav').innerHTML = html;
+    document.getElementById('nav').addEventListener('click', function(e){
+      var b = e.target.closest('[data-id]');
+      if(b) openDoc(b.dataset.id);
+    });
+  }
+
+  async function openDoc(id){
+    var item = MANIFEST.items.filter(function(i){ return i.id === id; })[0];
+    if(!item) return;
+    CURRENT = id;
+    document.querySelectorAll('#nav .item').forEach(function(b){
+      b.classList.toggle('on', b.dataset.id === id);
+    });
+    document.getElementById('title').textContent = item.title;
+    document.getElementById('crumb').textContent = item.group || 'Back office';
+    frame.srcdoc = '<body style="margin:0;background:#0D1920;color:#6F838D;font:14px -apple-system,Segoe UI,Roboto,sans-serif"><div style="padding:34px">Decrypting&hellip;</div></body>';
+    try{
+      frame.srcdoc = await Vault.open('vault/', id);
+    }catch(err){
+      frame.srcdoc = '<body style="margin:0;background:#0D1920;color:#E4614E;font:14px -apple-system,Segoe UI,Roboto,sans-serif">' +
+        '<div style="padding:34px">That document could not be decrypted. It may not have been re-encrypted after the last change.</div></body>';
+    }
+  }
+
+  document.getElementById('lockBtn').addEventListener('click', function(){
+    Vault.lock();
+    location.reload();
+  });
+})();
+</script>
+</body>
+</html>

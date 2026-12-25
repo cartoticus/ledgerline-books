@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client portal — Ledgerline Bookkeeping</title>
+<meta name="description" content="Send receipts and invoices, and answer the few questions a document can't answer on its own. Nothing is uploaded to this website.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<div class="band"></div>
+<header class="site">
+  <div class="inner">
+    <a class="logo" href="index.html">
+      <img class="mark" src="assets/img/logo.svg" alt="">
+      <b>Ledger<span>line</span></b>
+    </a>
+    <button class="navtoggle" aria-expanded="false" aria-label="Menu">Menu</button>
+    <nav class="main">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="process.html">How it works</a>
+      <a href="about.html">About</a>
+      <a href="faq.html">FAQ</a>
+      <a href="portal.html">Client portal</a>
+      <a class="btn sm" href="contact.html" style="color:#fff">Get a quote</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding-bottom:34px">
+  <div class="wrap">
+    <div class="kicker">Client portal</div>
+    <h1 style="margin-bottom:.25em">Send your documents. Answer four quick questions.</h1>
+    <p class="lead" style="max-width:66ch">A receipt proves an amount. It never says who the meal was with, which job the material went to, or whether that equipment was a repair or a new machine. Those answers are what make a deduction hold up &mdash; so the portal asks them now, while you still remember.</p>
+    <div class="note" style="margin-top:22px;max-width:74ch">
+      <p style="margin-bottom:0"><b>Nothing here is uploaded to this website.</b> Your files stay in this browser tab while you work. When you're finished, everything is packaged into one file you send me yourself. There is no database on this site to breach.</p>
+    </div>
+  </div>
+</section>
+
+<section class="tight" style="padding-top:10px">
+  <div class="wrap">
+
+    <div class="card" style="margin-bottom:22px">
+      <div class="grid g3" style="gap:0 18px">
+        <label class="f" style="margin-bottom:0"><span>Your name or business</span>
+          <input type="text" id="who" placeholder="Cedar &amp; Co. Millwork"></label>
+        <label class="f" style="margin-bottom:0"><span>Reference code <span class="faint">(if I gave you one)</span></span>
+          <input type="text" id="code" placeholder="CEDAR-4417"></label>
+        <label class="f" style="margin-bottom:0"><span>Which month are these for?</span>
+          <input type="month" id="period"></label>
+      </div>
+      <p class="hint" style="margin-top:12px">These just label the package so it lands in the right place. No account numbers, no logins &mdash; never send those through a form.</p>
+      <p class="hint hidden" id="uploadLinkRow">Prefer to drop files straight into a folder? <a href="#" target="_blank" rel="noopener">Use the upload folder instead</a> &mdash; then come back here to answer the questions.</p>
+    </div>
+
+    <div class="portalgrid">
+      <div>
+        <div class="card" style="padding:16px">
+          <div class="drop" id="drop" tabindex="0" role="button" aria-label="Add documents">
+            <div class="big">&#8681;</div>
+            <div><b>Add receipts and invoices</b></div>
+            <div class="small faint" style="margin-top:4px">Drag them here, or tap to choose</div>
+            <div class="small faint">Photos, screenshots, or PDFs</div>
+          </div>
+          <input type="file" id="fileIn" multiple accept="image/*,application/pdf" style="display:none">
+          <p class="small faint" style="margin:12px 0 0">A readable phone photo is as good as a scan. Get all four corners in and make sure the total is legible.</p>
+        </div>
+
+        <div class="card" style="padding:16px">
+          <div class="row" style="justify-content:space-between;margin-bottom:10px">
+            <h3 style="margin:0;font-size:17px">Your documents <span class="faint mono" id="docCount">0</span></h3>
+          </div>
+          <div id="docList"></div>
+          <div id="progress" style="margin-top:10px"></div>
+        </div>
+
+        <div class="card" style="padding:16px">
+          <button class="btn" id="sendBtn" type="button" style="width:100%" disabled>Package and send</button>
+          <button class="btn ghost sm" id="printBtn" type="button" style="width:100%;margin-top:8px" disabled>Print the answers</button>
+          <p class="small faint" style="margin:12px 0 0">Sending downloads two files &mdash; the package and a plain-text summary &mdash; then opens an email to me. Attach both and press send.</p>
+        </div>
+      </div>
+
+      <div id="docPane"></div>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="eyebrow"><span class="idx">&mdash;</span> Getting this right</div>
+    <div class="grid g3">
+      <div class="card">
+        <h3>Send them as they happen</h3>
+        <p class="small muted">Five minutes a week beats two hours on the 4th. The questions are also far easier to answer the same week, which is the whole point of asking them early.</p>
+      </div>
+      <div class="card">
+        <h3>&ldquo;Not sure&rdquo; is a real answer</h3>
+        <p class="small muted">If you genuinely don't know, say so. An honest &ldquo;not sure&rdquo; tells me to dig; a confident guess tells me to record something wrong.</p>
+      </div>
+      <div class="card">
+        <h3>When in doubt, send it</h3>
+        <p class="small muted">It costs you nothing to send something that turns out to be personal, and it costs real money to miss something that wasn't.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="logo" href="index.html" style="margin-bottom:10px">
+          <img class="mark" src="assets/img/logo.svg" alt=""><b>Ledger<span>line</span></b>
+        </a>
+        <p class="small muted" style="max-width:34ch" data-cfg="tagline"></p>
+      </div>
+      <div>
+        <h5>Services</h5>
+        <ul>
+          <li><a href="services.html">What's included</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="process.html">How it works</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Clients</h5>
+        <ul>
+          <li><a href="portal.html">Send documents</a></li>
+          <li><a href="process.html#monthly">Monthly rhythm</a></li>
+          <li><a href="faq.html">Questions</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <ul>
+          <li><a data-cfg="email"></a></li>
+          <li><a data-cfg="phone" data-hide-if-empty></a></li>
+          <li><a href="contact.html">Request a quote</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>&copy; <span data-year></span> <span data-cfg="entity"></span></span>
+      <span class="sp"></span>
+      <a href="ops/" rel="nofollow">Staff</a>
+    </div>
+  </div>
+</footer>
+
+<div id="toast"></div>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/portal.js"></script>
+</body>
+</html>

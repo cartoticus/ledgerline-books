@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vault tool — Ledgerline</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../assets/css/ops.css">
+<style>
+  .pad{max-width:760px;margin:0 auto;padding:28px 22px 80px}
+  h1{font-family:var(--disp);font-size:25px;margin:0 0 4px}
+  h2{font-family:var(--disp);font-size:18px;margin:28px 0 10px;border-bottom:1px solid var(--rule);padding-bottom:6px}
+  .sub{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-bottom:20px}
+  label{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:0 0 5px}
+  input[type=password],input[type=text],textarea{width:100%;background:var(--ink);border:1px solid var(--rule2);border-radius:4px;padding:9px 11px;margin-bottom:14px}
+  textarea{min-height:120px;font-family:var(--mono);font-size:12px;resize:vertical}
+  .card{background:var(--panel);border:1px solid var(--rule);border-radius:5px;padding:18px;margin-bottom:16px}
+  .note{border-left:3px solid var(--brass);background:var(--panel);padding:13px 16px;border-radius:0 4px 4px 0;margin-bottom:18px;font-size:13.5px;color:var(--dim)}
+  .out{font-family:var(--mono);font-size:11.5px;color:var(--dim);white-space:pre-wrap;word-break:break-all;max-height:200px;overflow:auto;background:#0A141A;border:1px solid var(--rule);border-radius:4px;padding:12px;margin-top:10px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+</style>
+</head>
+<body>
+<div class="pad">
+  <h1>Vault tool</h1>
+  <div class="sub">Encrypt and decrypt without Node</div>
+
+  <div class="note">
+    Use this when you don't have Node to hand. It does exactly what <span class="mono">tools/encrypt.mjs</span> does,
+    in the browser. It needs <span class="mono">ops/vault/salt.json</span> to exist already &mdash; generate one below if
+    you're starting from scratch.
+    <br><br>
+    Open this file through a local server, not by double-clicking it:
+    <span class="mono">python3 -m http.server</span> in the repository folder, then visit
+    <span class="mono">localhost:8000/tools/lock.html</span>. Browsers refuse the crypto API on <span class="mono">file://</span>.
+  </div>
+
+  <div class="card">
+    <label for="pass">Passphrase</label>
+    <input type="password" id="pass" placeholder="four unrelated words, minimum">
+    <div class="row">
+      <button class="btn" id="loadSalt">Load the existing salt</button>
+      <button class="btn" id="genSalt">Generate a new salt</button>
+      <span id="saltState" class="mono" style="font-size:12px;color:var(--faint)">no salt loaded</span>
+    </div>
+    <div class="out" id="saltOut" style="display:none"></div>
+  </div>
+
+  <h2>Encrypt</h2>
+  <div class="card">
+    <label for="plain">Paste the full HTML of the document</label>
+    <textarea id="plain" placeholder="&lt;!DOCTYPE html&gt;..."></textarea>
+    <label for="fname">Save as</label>
+    <input type="text" id="fname" value="new-document.enc">
+    <div class="row">
+      <button class="btn pri" id="encBtn">Encrypt and download</button>
+      <span class="mono" style="font-size:12px;color:var(--faint)">drop the result in ops/vault/</span>
+    </div>
+    <div class="out" id="encOut" style="display:none"></div>
+    <p style="font-size:13px;color:var(--faint);margin:12px 0 0">
+      A new document also needs an entry in the manifest &mdash; decrypt <span class="mono">manifest.enc</span> below,
+      add it, then re-encrypt it as <span class="mono">manifest.enc</span>.
+    </p>
+  </div>
+
+  <h2>Decrypt</h2>
+  <div class="card">
+    <label for="encfile">Choose a .enc file from ops/vault/</label>
+    <input type="file" id="encfile" accept=".enc" style="margin-bottom:14px">
+    <div class="row">
+      <button class="btn" id="decBtn">Decrypt</button>
+      <button class="btn" id="decDl" disabled>Download the plain text</button>
+    </div>
+    <div class="out" id="decOut" style="display:none"></div>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+let META = null, PLAINTEXT = null;
+
+const b64b = b64 => { const s = atob(b64), a = new Uint8Array(s.length); for (let i=0;i<s.length;i++) a[i]=s.charCodeAt(i); return a; };
+const bb64 = buf => { let s=''; const b=new Uint8Array(buf); for (let i=0;i<b.length;i++) s+=String.fromCharCode(b[i]); return btoa(s); };
+
+function state(t, bad){ const e=$('#saltState'); e.textContent=t; e.style.color = bad ? 'var(--audit)' : 'var(--ledger)'; }
+
+$('#loadSalt').onclick = async () => {
+  try {
+    const r = await fetch('../ops/vault/salt.json', { cache:'no-store' });
+    if (!r.ok) throw new Error();
+    META = await r.json();
+    state('salt loaded · ' + META.iterations.toLocaleString() + ' iterations');
+  } catch { state('could not load ops/vault/salt.json — generate one', true); }
+};
+
+$('#genSalt').onclick = () => {
+  META = { version:1, salt: bb64(crypto.getRandomValues(new Uint8Array(16))), iterations: 310000 };
+  state('new salt generated — save it');
+  const o = $('#saltOut');
+  o.style.display='block';
+  o.textContent = 'Save this as ops/vault/salt.json:\n\n' + JSON.stringify(META, null, 2);
+};
+
+async function key(usage){
+  if (!META) throw new Error('Load or generate a salt first.');
+  const p = $('#pass').value;
+  if (!p) throw new Error('Enter the passphrase.');
+  const m = await crypto.subtle.importKey('raw', new TextEncoder().encode(p), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey(
+    { name:'PBKDF2', salt:b64b(META.salt), iterations:META.iterations, hash:'SHA-256' },
+    m, { name:'AES-GCM', length:256 }, false, [usage]
+  );
+}
+
+function save(name, text){
+  const u = URL.createObjectURL(new Blob([text], {type:'text/plain'}));
+  const a = document.createElement('a'); a.href=u; a.download=name; a.click();
+  setTimeout(()=>URL.revokeObjectURL(u), 2000);
+}
+
+$('#encBtn').onclick = async () => {
+  const out = $('#encOut'); out.style.display='block';
+  try {
+    const k = await key('encrypt');
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = await crypto.subtle.encrypt({name:'AES-GCM', iv}, k, new TextEncoder().encode($('#plain').value));
+    const joined = new Uint8Array(iv.length + ct.byteLength);
+    joined.set(iv, 0); joined.set(new Uint8Array(ct), iv.length);
+    const b64 = bb64(joined);
+    save($('#fname').value || 'document.enc', b64);
+    out.textContent = 'Encrypted ' + (b64.length/1024).toFixed(1) + ' KB and downloaded. Put it in ops/vault/ and commit.';
+  } catch(e){ out.textContent = 'Failed: ' + e.message; }
+};
+
+$('#decBtn').onclick = async () => {
+  const out = $('#decOut'); out.style.display='block';
+  const f = $('#encfile').files[0];
+  if (!f) { out.textContent = 'Choose a .enc file first.'; return; }
+  try {
+    const k = await key('decrypt');
+    const raw = b64b((await f.text()).trim());
+    const plain = await crypto.subtle.decrypt({name:'AES-GCM', iv: raw.slice(0,12)}, k, raw.slice(12));
+    PLAINTEXT = new TextDecoder().decode(plain);
+    $('#decDl').disabled = false;
+    $('#decDl').onclick = () => save(f.name.replace(/\.enc$/,'') + '.html', PLAINTEXT);
+    out.textContent = PLAINTEXT.slice(0, 1200) + (PLAINTEXT.length > 1200 ? '\n\n…' + (PLAINTEXT.length-1200) + ' more characters' : '');
+  } catch(e){ out.textContent = 'Could not decrypt. Wrong passphrase, or this file was sealed with a different salt.'; }
+};
+</script>
+</body>
+</html>

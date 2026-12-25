@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing — Ledgerline Bookkeeping</title>
+<meta name="description" content="Flat monthly bookkeeping pricing based on transaction volume and account count, with an estimator you can run yourself.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<meta property="og:title" content="Pricing — Ledgerline Bookkeeping">
+<meta property="og:description" content="Flat monthly bookkeeping pricing based on transaction volume and account count, with an estimator you can run yourself.">
+<meta property="og:type" content="website">
+</head>
+<body>
+<div class="band"></div>
+<header class="site">
+  <div class="inner">
+    <a class="logo" href="index.html">
+      <img class="mark" src="assets/img/logo.svg" alt="">
+      <b>Ledger<span>line</span></b>
+    </a>
+    <button class="navtoggle" aria-expanded="false" aria-label="Menu">Menu</button>
+    <nav class="main">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="process.html">How it works</a>
+      <a href="about.html">About</a>
+      <a href="faq.html">FAQ</a>
+      <a href="portal.html">Client portal</a>
+      <a class="btn sm" href="contact.html" style="color:#fff">Get a quote</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="kicker">Pricing</div>
+    <h1>A flat number, quoted before you commit.</h1>
+    <p class="lead" style="max-width:62ch">Bookkeeping priced by the hour punishes you for having a messy month and punishes me for getting faster. So it's flat, based on the two things that actually drive the work: how many transactions you run and how many accounts I have to reconcile.</p>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="grid g3" id="planCards"></div>
+    <p class="small muted" style="margin-top:16px">Minimum engagement is <span data-cfg="minFee"></span> dollars a month. Below that the work costs more than the fee, and we'd both end up unhappy.</p>
+  </div>
+</section>
+
+<section id="estimator">
+  <div class="wrap">
+    <div class="eyebrow"><span class="idx">01</span> Estimate it yourself</div>
+    <div class="grid g2" style="align-items:start;gap:34px">
+      <div class="card">
+        <h3 style="margin-top:0">Your business</h3>
+        <label class="f"><span>Transactions a month <em>*</em></span>
+          <input type="number" id="eTxn" value="180" min="0" step="10">
+          <div class="hint">Every line that hits a bank or card statement. Not sure? Count one month's statement lines and round up.</div>
+        </label>
+        <label class="f"><span>Bank and card accounts to reconcile <em>*</em></span>
+          <input type="number" id="eAcct" value="3" min="1" step="1">
+          <div class="hint">Include loans and merchant accounts. Each one is a separate reconciliation.</div>
+        </label>
+        <label class="f"><span>Months of books behind</span>
+          <input type="number" id="eBehind" value="0" min="0" step="1">
+          <div class="hint">Catch-up is one-time, billed before the first live close.</div>
+        </label>
+        <fieldset style="margin-top:4px">
+          <legend>Add on</legend>
+          <div id="eAddons"></div>
+        </fieldset>
+      </div>
+
+      <div>
+        <div class="closecard">
+          <div class="cc-head"><b>Your estimate</b><span class="when" id="ePlanTag">&mdash;</span></div>
+          <table id="eLines"></table>
+          <div class="cc-foot" id="eNote"></div>
+        </div>
+        <div class="row" style="margin-top:18px">
+          <a class="btn" href="contact.html" id="eQuote">Get this quoted properly</a>
+          <button class="btn ghost" id="eCopy" type="button">Copy the breakdown</button>
+        </div>
+        <p class="small muted" style="margin-top:14px">This is an estimate from two numbers, not a quote. A twenty-minute call usually moves it one way or the other &mdash; messy books cost more, simple ones cost less.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="eyebrow"><span class="idx">02</span> How the price moves</div>
+    <div class="grid g3">
+      <div class="card">
+        <h3>Volume over the cap</h3>
+        <p class="muted small">Each block of 100 transactions above your plan's cap adds 15% of the base price. It shows on the quote; it never appears quietly later.</p>
+      </div>
+      <div class="card">
+        <h3>Extra accounts</h3>
+        <p class="muted small">Sixty dollars a month per account beyond what the plan includes. A reconciliation is a reconciliation whether the account is busy or not.</p>
+      </div>
+      <div class="card">
+        <h3>Reviewed yearly</h3>
+        <p class="muted small">Fees are reviewed every twelve months, or sooner if your volume rises well past what we priced. You'll get the new number in writing with the reason attached, before it takes effect.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="eyebrow"><span class="idx">03</span> Money questions</div>
+    <details class="faq"><summary>Why is catch-up work priced separately?</summary><div class="fa"><p>Because it's a different job. Monthly work is maintaining a system that's already running. Catch-up is rebuilding one &mdash; often from statements, with the people who remember the transactions long gone. It's billed per month of books behind, once, before the first live close.</p></div></details>
+    <details class="faq"><summary>What happens if I have a huge month?</summary><div class="fa"><p>Nothing, once. The caps are there to catch a sustained change in your business, not to nickel you for a busy December. If volume sits above the cap for a few months running, I'll raise it with you and we'll reprice.</p></div></details>
+    <details class="faq"><summary>Is there a contract?</summary><div class="fa"><p>An engagement letter, yes &mdash; it's what protects both of us. A minimum term of twelve months, then month to month, with thirty days' notice either direction. If you leave, you get your file, your documents, and a memo on where the books stand.</p></div></details>
+    <details class="faq"><summary>How do I pay?</summary><div class="fa"><p>Automatic payment on the 1st. Invoices unpaid after fifteen days carry a 1.5% monthly late charge, and work pauses on anything more than thirty days past due. That's in the engagement letter too, so it's never a surprise conversation.</p></div></details>
+  </div>
+</section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="logo" href="index.html" style="margin-bottom:10px">
+          <img class="mark" src="assets/img/logo.svg" alt=""><b>Ledger<span>line</span></b>
+        </a>
+        <p class="small muted" style="max-width:34ch" data-cfg="tagline"></p>
+        <p class="small muted"><span data-cfg="serves"></span>.<br>Based in <span data-cfg="region"></span>.</p>
+      </div>
+      <div>
+        <h5>Services</h5>
+        <ul>
+          <li><a href="services.html">What's included</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="pricing.html#estimator">Price estimator</a></li>
+          <li><a href="process.html">How it works</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Clients</h5>
+        <ul>
+          <li><a href="portal.html">Send documents</a></li>
+          <li><a href="process.html#monthly">Monthly rhythm</a></li>
+          <li><a href="faq.html">Questions</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <ul>
+          <li><a data-cfg="email"></a></li>
+          <li><a data-cfg="phone" data-hide-if-empty></a></li>
+          <li><a href="contact.html">Request a quote</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>&copy; <span data-year></span> <span data-cfg="entity"></span></span>
+      <span class="sp"></span>
+      <a href="ops/" rel="nofollow">Staff</a>
+    </div>
+    <p class="small faint" style="margin-top:14px;max-width:80ch" data-cfg="disclaimer"></p>
+  </div>
+</footer>
+<div id="toast"></div>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/estimator.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# Rename this file to CNAME (no extension) and put your domain on the
+# first line, by itself, to serve the site from your own address:
+#
+#   ledgerlinebooks.com
+#
+# Then at your registrar:
+#   A     @   185.199.108.153
+#   A     @   185.199.109.153
+#   A     @   185.199.110.153
+#   A     @   185.199.111.153
+#   CNAME www USERNAME.github.io
+#
+# GitHub issues the certificate automatically once DNS resolves. Tick
+# "Enforce HTTPS" in Settings -> Pages afterwards — the back office needs
+# a secure context to decrypt anything.
